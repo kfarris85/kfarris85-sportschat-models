@@ -1,0 +1,2 @@
+import {readFileSync} from 'node:fs';import {backtest,evaluate} from '../backtest.mjs';
+const games=JSON.parse(readFileSync(process.argv[2],'utf8'));const rows=backtest(games,{k:20,advantage:0});const holdout=rows.filter(r=>r.start>='2024-07-01'&&r.start<'2026-07-01');if(!holdout.length)throw Error('No holdout');console.log(JSON.stringify({method:'fixed Elo; conservative 36h result availability proxy; ties fractional outcomes',holdout:'2024-07-01 to 2026-07-01 exclusive',model:evaluate(holdout),baseline:evaluate(holdout.map(r=>({...r,p:.5})))},null,2));
